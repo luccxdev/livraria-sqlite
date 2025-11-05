@@ -61,6 +61,18 @@ lista_livros = cursor.fetchall()
 for livro in lista_livros:
     print(livro)
 
+# Apagar livros antigos (antes de 2020)
+print("\nVou apagar os livros que foram publicados antes de 2020...")
+cursor.execute("DELETE FROM Livros WHERE ano < 2020;")
+conexao.commit()  # Salvei essa mudança no banco!
+
+print("Agora esses são os livros que sobraram:")
+cursor.execute("SELECT * FROM Livros;")
+lista = cursor.fetchall()
+for livro in lista:
+    print(livro)
+
+
 conexao.close()
 
 
