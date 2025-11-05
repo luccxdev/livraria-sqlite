@@ -40,7 +40,21 @@ print("\nLivros disponíveis (disponivel = 1):")
 cursor.execute("SELECT * FROM Livros WHERE disponivel = 1")
 for livro in cursor.fetchall():
     print(livro)
-    
+
+# Atualizando a disponibilidade de um livro (vou escolher "Startup dos Sonhos")
+livro_para_atualizar = "Startup dos Sonhos"
+
+# Troca o livro para indisponível (de 1 pra 0)
+cursor.execute("UPDATE Livros SET disponivel = 0 WHERE titulo = ?", (livro_para_atualizar,))
+conexao.commit()
+
+# Mostra como ficou esse livro agora
+print("\nAgora o livro 'Startup dos Sonhos' ficou assim:")
+cursor.execute("SELECT * FROM Livros WHERE titulo = ?", (livro_para_atualizar,))
+print(cursor.fetchone())
+
+
+
 conexao.close()
 
 
