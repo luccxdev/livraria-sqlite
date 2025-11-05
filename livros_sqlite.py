@@ -72,7 +72,7 @@ lista = cursor.fetchall()
 for livro in lista:
     print(livro)
 
-# Etapa 9: Criar a tabela Usuario
+# Criar a tabela Usuario
 cursor.execute("""
     CREATE TABLE IF NOT EXISTS Usuario (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -81,6 +81,15 @@ cursor.execute("""
 """)
 
 print("\nTabela Usuario criada com sucesso!")
+
+# Etapa 10: Alterar tabela Usuario para adicionar a coluna idade
+try:
+    cursor.execute("ALTER TABLE Usuario ADD COLUMN idade INTEGER;")
+    print("\nColuna 'idade' adicionada na tabela Usuario")
+except sqlite3.OperationalError as erro:
+    # Se a coluna já existir, ignoro o erro pra não dar problema
+    if "duplicate column name: idade" not in str(erro):
+        raise erro
 
 
 conexao.close()
