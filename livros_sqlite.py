@@ -91,6 +91,28 @@ except sqlite3.OperationalError as erro:
     if "duplicate column name: idade" not in str(erro):
         raise erro
 
+# Etapa 11: Inserir 5 usuários com nomes engraçados e idades
+usuarios = [
+    ('Zé Mané', 21),
+    ('Chico Bruto', 35),
+    ('Maria Mole', 18),
+    ('Tião Fubá', 40),
+    ('Lulu da Esquina', 29)
+]
+
+cursor.executemany("""
+    INSERT INTO Usuario (nome, idade)
+    VALUES (?, ?);
+""", usuarios)
+
+conexao.commit()
+print("\n--- 5 usuários engraçados inseridos ---")
+
+# Mostrar os usuários para conferir
+cursor.execute("SELECT * FROM Usuario;")
+for usuario in cursor.fetchall():
+    print(usuario)
+
 
 conexao.close()
 
