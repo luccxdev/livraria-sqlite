@@ -1,6 +1,6 @@
 import sqlite3
 
-# Conecta ao banco (cria se não existir)
+# Conecta ao banco
 conexao = sqlite3.connect('livraria.db')
 cursor = conexao.cursor()
 
@@ -34,4 +34,14 @@ for livro in livros:
     )
 
 conexao.commit()
+
+# Consultando e mostrando só os livros que estão disponíveis
+print("\nLivros disponíveis (disponivel = 1):")
+cursor.execute("SELECT * FROM Livros WHERE disponivel = 1")
+for livro in cursor.fetchall():
+    print(livro)
+    
 conexao.close()
+
+
+
