@@ -53,7 +53,13 @@ print("\nAgora o livro 'Startup dos Sonhos' ficou assim:")
 cursor.execute("SELECT * FROM Livros WHERE titulo = ?", (livro_para_atualizar,))
 print(cursor.fetchone())
 
+#Ordenar livros pelo ano, do mais novo para o mais velho
+print("\nAqui estão os livros mais novos primeiro:")
+cursor.execute("SELECT titulo, ano FROM Livros ORDER BY ano DESC")
+lista_livros = cursor.fetchall()
 
+for livro in lista_livros:
+    print(livro)
 
 conexao.close()
 
