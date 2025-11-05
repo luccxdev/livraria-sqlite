@@ -72,6 +72,16 @@ lista = cursor.fetchall()
 for livro in lista:
     print(livro)
 
+# Etapa 9: Criar a tabela Usuario
+cursor.execute("""
+    CREATE TABLE IF NOT EXISTS Usuario (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nome TEXT
+    );
+""")
+
+print("\nTabela Usuario criada com sucesso!")
+
 
 conexao.close()
 
